@@ -46,6 +46,31 @@ If you're modiying an existing config, you will need to add this to your `esphom
 
 Note: All examples in this repository already include this configuration.
 
+## Button Backlight
+
+`P8` acts as a PWM output for the button backlight LEDs, thus allowing for brightness control.
+
+Example configuration:
+
+```yaml
+output:
+  - platform: libretiny_pwm
+    id: button_backlight_pwm
+    pin: P8
+    frequency: 1000 Hz
+    min_power: 0.07
+    zero_means_zero: true
+
+light:
+  - platform: monochromatic
+    id: button_backlight
+    name: "Button Backlight"
+    output: button_backlight_pwm
+    restore_mode: RESTORE_DEFAULT_ON
+    default_transition_length: 150ms
+    icon: mdi:radiobox-marked
+```
+
 ## Protocol and diagnostics
 
 The component receives on **P1 at 115200 8N1**. Event `1` means pressed and
